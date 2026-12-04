@@ -1,0 +1,301 @@
+{
+  "_about": "Every setting behind the Vehicle page renders (public/media/vehicle). render.mjs renders the shots; finish.py crops, encodes and checks them. Values reproduce the current assets: change them, then re-run both and review.",
+  "model": "public/models/wailord-web-clean.glb",
+  "treatment": {
+    "_about": "One material treatment for every render, by part, read from the workshop photo (references/robosub-real-photo.jpg). Provisional: see docs/vehicle/evidence.md.",
+    "plate": {
+      "color": "#959fa8",
+      "metalness": 0.25,
+      "roughness": 0.5
+    },
+    "rail": {
+      "color": "#1c2024",
+      "metalness": 0.25,
+      "roughness": 0.3
+    },
+    "duct": {
+      "color": "#1b1e22",
+      "metalness": 0.1,
+      "roughness": 0.5
+    },
+    "propeller": {
+      "color": "#2f7ed3",
+      "metalness": 0.1,
+      "roughness": 0.38
+    },
+    "hardware": {
+      "color": "#a3aab0",
+      "metalness": 0.8,
+      "roughness": 0.38
+    },
+    "mountColor": "#16191c",
+    "acrylic": {
+      "color": "#e6f1f8",
+      "metalness": 0,
+      "roughness": 0.2,
+      "opacity": 0.56,
+      "clearcoat": 1,
+      "clearcoatRoughness": 0.04,
+      "envMapIntensity": 1.4
+    },
+    "cap": {
+      "color": "#454b52",
+      "metalness": 0.75,
+      "roughness": 0.34
+    }
+  },
+  "smoothNormals": {
+    "angle": 35,
+    "passes": 4
+  },
+  "shots": [
+    {
+      "name": "hero",
+      "_about": "On the pale studio heading: soft light and a contact shadow.",
+      "size": [
+        4200,
+        2400
+      ],
+      "camera": {
+        "az": 42,
+        "el": 14,
+        "dist": 2.0,
+        "fov": 21,
+        "target": [
+          0,
+          -0.05,
+          0
+        ]
+      },
+      "pale": {
+        "env": 1.0,
+        "key": 0.9,
+        "fill": 0.25,
+        "rim": 0.9,
+        "hemi": 0.2,
+        "exposure": 1.0,
+        "shadow": {
+          "heightFall": 0.45,
+          "core": 8,
+          "coreAlpha": 0.5,
+          "wide": 26,
+          "wideAlpha": 0.3,
+          "opacity": 0.55,
+          "lift": 0.02
+        }
+      }
+    },
+    {
+      "name": "exploded",
+      "_about": "On navy: the parts pulled apart, plus one mask render per part for the selection overlays.",
+      "size": [
+        3600,
+        2250
+      ],
+      "camera": {
+        "az": 32,
+        "el": 24,
+        "dist": 2.35,
+        "fov": 30,
+        "target": [
+          0,
+          0.02,
+          0
+        ]
+      },
+      "explode": 1,
+      "dark": {
+        "env": 1.0,
+        "key": 1.0,
+        "fill": 0.3,
+        "rim": 1.3,
+        "hemi": 0.3,
+        "exposure": 1.08
+      },
+      "overlays": [
+        "frame",
+        "cylinder",
+        "cap",
+        "rod",
+        "thruster"
+      ]
+    },
+    {
+      "name": "top",
+      "_about": "On deep blue: straight down, the overhead reflection kept low; also records the thrusters' positions.",
+      "size": [
+        3000,
+        2250
+      ],
+      "camera": {
+        "az": 0,
+        "el": 89.9,
+        "dist": 12,
+        "fov": 5.2
+      },
+      "dark": {
+        "env": 0.62,
+        "key": 1.15,
+        "fill": 0.3,
+        "rim": 1.3,
+        "hemi": 0.3,
+        "exposure": 0.98
+      },
+      "thrusters": true
+    }
+  ],
+  "outputs": {
+    "_about": "Crops are in the shot's pixels (left, top, right, bottom), kept fixed so the page's annotations stay aligned.",
+    "hero": {
+      "file": "wailord-hero.webp",
+      "crop": [
+        298,
+        339,
+        3992,
+        2400
+      ],
+      "size": [
+        2200,
+        1228
+      ],
+      "quality": 86,
+      "edgeFade": 16
+    },
+    "exploded": {
+      "file": "wailord-exploded.webp",
+      "crop": [
+        396,
+        391.5,
+        3051,
+        2139
+      ],
+      "size": [
+        1770,
+        1165
+      ],
+      "quality": 86,
+      "overlay": {
+        "file": "wailord-exploded-{part}.webp",
+        "quality": 84,
+        "tint": 0.07,
+        "outlinePx": 3,
+        "color": [
+          53,
+          224,
+          255
+        ]
+      }
+    },
+    "top": {
+      "file": "wailord-top.webp",
+      "crop": [
+        345,
+        262,
+        2648,
+        1988
+      ],
+      "size": [
+        1535,
+        1150
+      ],
+      "quality": 86
+    }
+  },
+  "sequence": {
+    "_about": "The Engineering page's pinned opening: the camera moves between four held views (frames per move below); at the last three, one group of parts is lit (an overlay per hold). sequence.mjs renders, sequence.py finishes into public/media/engineering/sequence.",
+    "size": [
+      1600,
+      900
+    ],
+    "framesPerMove": 24,
+    "dark": {
+      "env": 1.0,
+      "key": 1.0,
+      "fill": 0.3,
+      "rim": 1.3,
+      "hemi": 0.3,
+      "exposure": 1.05
+    },
+    "keys": [
+      {
+        "name": "intro",
+        "camera": {
+          "az": 214,
+          "el": 11,
+          "dist": 2.3,
+          "fov": 22,
+          "target": [
+            0,
+            -0.03,
+            0
+          ]
+        }
+      },
+      {
+        "name": "mechanical",
+        "camera": {
+          "az": 196,
+          "el": 40,
+          "dist": 2.35,
+          "fov": 22,
+          "target": [
+            0,
+            -0.03,
+            0
+          ]
+        },
+        "lit": [
+          "frame",
+          "rod",
+          "bracket"
+        ]
+      },
+      {
+        "name": "electrical",
+        "camera": {
+          "az": 122,
+          "el": 20,
+          "dist": 1.5,
+          "fov": 24,
+          "target": [
+            0.22,
+            -0.02,
+            0
+          ]
+        },
+        "lit": [
+          "cylinder",
+          "cap"
+        ]
+      },
+      {
+        "name": "software",
+        "camera": {
+          "az": 48,
+          "el": 32,
+          "dist": 2.35,
+          "fov": 22,
+          "target": [
+            0,
+            -0.04,
+            0
+          ]
+        },
+        "lit": [
+          "thruster"
+        ]
+      }
+    ],
+    "output": {
+      "quality": 76,
+      "overlayQuality": 76,
+      "tint": 0.22,
+      "outlinePx": 3,
+      "color": [
+        53,
+        224,
+        255
+      ]
+    }
+  }
+}

@@ -1,3 +1,24 @@
-node_modules
-dist
+# Dependencies and build output (reproducible: `npm ci`, `npm run build`)
+node_modules/
+dist/
+.vite/
+*.tsbuildinfo
+
+# Local secrets: only .env.example (placeholders) is committed
+.env
+.env.*
+!.env.example
+
+# OS, editor and tool caches
 .DS_Store
+__pycache__/
+*.pyc
+
+# Local working files kept out of Git: Blender projects, render output, design references and backups
+*.blend
+*.blend1
+blendcache_*/
+/renders/
+/references/
+*.zip
+*.log

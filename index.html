@@ -1,221 +1,160 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>RoboSub LA — Autonomous Underwater Vehicles</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@400;600;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-</head>
-<body>
-
-<canvas id="bubbles"></canvas>
-<div class="caustics"></div>
-<div id="depthGauge">
-  <div class="track"><div class="fill" id="depthFill"></div></div>
-  <div class="readout" id="depthReadout">0 m</div>
-</div>
-
-<div class="page">
-
-<nav>
-  <div class="brand">
-    <img class="brand-icon" src="/RoboSubLogo.png" alt="RoboSubLogo">
-    ROBOSUB LA <span class="tag">CSULA · AUV</span>
-  </div>
-  <div class="navlinks">
-    <a href="#mission">Mission</a>
-    <a href="#fleet">Fleet</a>
-    <a href="#teams">Subteams</a>
-    <a href="#competition">Competition</a>
-    <a href="#join">Join</a>
-  </div>
-</nav>
-
-<section class="hero">
-  <div class="hero-inner">
-    <div class="hero-eyebrow mono">cal state la · autonomous underwater vehicles</div>
-    <h1><span>Built to dive.</span><span>Engineered to think.</span></h1>
-    <p class="sub">RoboSub LA designs, builds, and pilots autonomous submarines that navigate, sense, and complete missions entirely on their own — no remote, no driver, just code and current.</p>
-    <div class="stat-row">
-      <div class="stat"><div class="num" data-target="30">0<span class="unit">m</span></div><div class="label">operating depth</div></div>
-      <div class="stat"><div class="num" data-target="8">0<span class="unit">×</span></div><div class="label">thrusters per vehicle</div></div>
-      <div class="stat"><div class="num" data-target="5">0</div><div class="label">engineering subteams</div></div>
-      <div class="stat"><div class="num" data-target="2">0</div><div class="label">vehicles in the fleet</div></div>
-    </div>
-  </div>
-  <div class="scroll-cue"><div class="line"></div>scroll</div>
-
-  <svg class="waterline" viewBox="0 0 1200 60" preserveAspectRatio="none">
-    <path d="M0,30 C150,60 300,0 450,30 C600,60 750,0 900,30 C1050,60 1150,10 1200,30 L1200,60 L0,60 Z" fill="var(--bg-depth)"/>
-    <path d="M0,30 C150,60 300,0 450,30 C600,60 750,0 900,30 C1050,60 1150,10 1200,30" stroke="var(--depth-bright)" stroke-width="1" fill="none" opacity="0.4"/>
-  </svg>
-</section>
-
-<section id="mission">
-  <div class="wrap mission-grid">
-    <div>
-      <div class="kicker">who we are</div>
-      <h2 style="margin-bottom:26px; font-size:clamp(30px,3.6vw,44px);">An interdisciplinary team, split into two hulls.</h2>
-      <p>We're a student organization at <strong>California State University, Los Angeles</strong>, building autonomous submarine vehicles across two parallel efforts — a <strong>student club build</strong> and a <strong>senior design build</strong> — so more students get hands-on time regardless of where they are in the program.</p>
-      <p>Five subteams carry the work: <strong>Frame &amp; Hull, Electronics, Controls, Autonomy,</strong> and <strong>Computer Vision.</strong> Mechanical, electrical, and computer science majors all end up welding, wiring, and writing code on the same vehicle.</p>
-    </div>
-    <div class="sub-diagram">
-      <div class="sonar-ring"></div>
-      <div class="sonar-ring"></div>
-      <div class="sonar-ring"></div>
-      <svg viewBox="0 0 400 300" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <ellipse cx="200" cy="150" rx="160" ry="48" stroke="#2C6E8C" stroke-width="1.2"/>
-        <path d="M40 150 Q 60 100 130 96 L 270 96 Q 340 100 360 150 Q 340 200 270 204 L 130 204 Q 60 200 40 150 Z" stroke="#4FA6CE" stroke-width="1.4"/>
-        <circle cx="130" cy="150" r="20" stroke="#D69A4C" stroke-width="1.2"/>
-        <line x1="90" y1="150" x2="310" y2="150" stroke="#1E2E38" stroke-width="1"/>
-        <line x1="360" y1="150" x2="392" y2="150" stroke="#7C93A0" stroke-width="1"/>
-        <circle cx="392" cy="150" r="3" fill="#D69A4C"/>
-        <line x1="8" y1="150" x2="40" y2="150" stroke="#7C93A0" stroke-width="1"/>
-        <text x="6" y="140" fill="#7C93A0" font-family="IBM Plex Mono" font-size="10">bow</text>
-        <text x="368" y="140" fill="#7C93A0" font-family="IBM Plex Mono" font-size="10">stern</text>
-        <text x="118" y="118" fill="#D69A4C" font-family="IBM Plex Mono" font-size="9">payload bay</text>
-      </svg>
-    </div>
-  </div>
-</section>
-
-<section id="fleet">
-  <div class="wrap">
-    <div class="section-head">
-      <div>
-        <div class="kicker">the fleet</div>
-        <h2>Two vehicles, one mission.</h2>
-      </div>
-      <p>Sheets below have placeholder values — need to change it according to actual numbers.</p>
-    </div>
-    <div class="fleet-card" id="fleetCard">
-      <div class="scanline"></div>
-      <div class="fleet-top">
-        <div class="fleet-info">
-          <div class="fleet-tag mono">flagship · club build</div>
-          <h3>Wailord</h3>
-          <p>The primary club-built AUV, competing at the international RoboSub competition. Rebuilt and refined each season by the current roster of members.</p>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RoboSubLA — Cal State LA RoboSub Team</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="description" content="RoboSubLA designs, builds and tests autonomous underwater vehicles at Cal State LA." />
+    <!-- the animated homepage's loading picture, from the first paint (see src/pages/home/bootPoster.ts): on the
+         homepage, on a desktop-width screen without reduced motion, the live Hero's own still over the hidden canvas -->
+    <script>
+      (function () {
+        try {
+          var path = location.pathname.replace(/\/+$/, '')
+          if (path !== '' && path !== '/realtime-water-test' && path !== '/index.html') return
+          if (!matchMedia('(min-width: 900px) and (prefers-reduced-motion: no-preference)').matches) return
+          var d = document.documentElement
+          var y = history.state && history.state.y
+          var stage = ['top', 'vehicle', 'engineering', 'competition', 'team'].indexOf(location.hash.slice(1))
+          var hero = (!location.hash || location.hash === '#top') && !(typeof y === 'number' && y > 0)
+          d.setAttribute('data-boot', hero ? 'poster' : 'plain')
+          if (!hero) {
+            // opening past the Hero: the tone of the stage it opens at (the page refines it to the exact scroll)
+            var at = stage > 0 ? stage : typeof y === 'number' ? Math.min(4, Math.round(y / innerHeight)) : 4
+            d.style.setProperty('--boot-tone', ['#8aa7bc', '#065b8e', '#04436f', '#132236', '#081423'][at])
+            return
+          }
+          d.setAttribute('data-still', '')
+          // the still for this screen: the widest not wider than it (else the first); see bootPoster.ts
+          var stills = [
+            ['(min-aspect-ratio: 23673/10000)', '/media/hero-loading-64x27.webp'],
+            ['(min-aspect-ratio: 21970/10000)', '/media/hero-loading-1980x900.webp'],
+            ['(min-aspect-ratio: 21121/10000)', '/media/hero-loading-1470x695.webp'],
+            ['(min-aspect-ratio: 19784/10000)', '/media/hero-loading-1920x969.webp'],
+            ['(min-aspect-ratio: 19467/10000)', '/media/hero-loading-2560x1313.webp'],
+            ['(min-aspect-ratio: 19170/10000)', '/media/hero-loading-1728x900.webp'],
+            ['(min-aspect-ratio: 18470/10000)', '/media/hero-loading-1665x900.webp'],
+            ['(min-aspect-ratio: 17747/10000)', '/media/hero-loading-16x9.webp'],
+            ['(min-aspect-ratio: 17424/10000)', '/media/hero-loading-1728x990.webp'],
+            ['(min-aspect-ratio: 15970/10000)', '/media/hero-loading-16x10.webp'],
+            ['(min-aspect-ratio: 14970/10000)', '/media/hero-loading-1350x900.webp'],
+            ['(min-aspect-ratio: 13303/10000)', '/media/hero-loading-4x3.webp']
+          ]
+          var still = '/media/hero-loading-5x4.webp'
+          for (var i = 0; i < stills.length; i++) {
+            if (matchMedia(stills[i][0]).matches) { still = stills[i][1]; break }
+          }
+          var link = document.createElement('link')
+          link.rel = 'preload'
+          link.setAttribute('as', 'image')
+          link.setAttribute('fetchpriority', 'high')
+          link.href = still
+          document.head.appendChild(link)
+        } catch (e) {}
+      })()
+    </script>
+    <style>
+      /* the page under it all while loading: the still's mean colour, or the stage's tone */
+      html[data-boot='poster'] body, html[data-boot='poster'] .rw-page { background: #8aa7bc; }
+      html[data-boot='plain'] body, html[data-boot='plain'] .rw-page { background: var(--boot-tone, #030a18); }
+      /* the still (::before), and the stage's tone over it away from the Hero (::after), crossfaded as the scroll moves */
+      html[data-boot] body::before, html[data-boot] body::after {
+        content: ''; position: fixed; inset: 0; z-index: 1; pointer-events: none;
+        opacity: 1; transition: opacity 260ms cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      html[data-boot] body::before { background: #8aa7bc no-repeat left 36%; }
+      html[data-boot] body::after { background: var(--boot-tone, #030a18); opacity: 0; }
+      html[data-boot='plain'] body::before { opacity: 0; }
+      html[data-boot='plain'] body::after { opacity: 1; }
+      /* each still over its own tiny blurred copy (inline: there from the first paint, before the still arrives), at the
+         canvas's width with its 36% line on the screen's (the sub's place); the widest still not wider than the screen */
+      html[data-still] body::before { background-image: url(/media/hero-loading-5x4.webp), url(data:image/webp;base64,UklGRjIDAABXRUJQVlA4WAoAAAAgAAAAPwAAMgAASUNDUMgBAAAAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADZWUDggRAEAALAJAJ0BKkAAMwA+0V6pTiglNaIkDJKwGgllAMiQfG9BNJFrX+W7Qe5j7G8ROKkc3ATBZbwfUZQGhzL/z48xfvDb9gW5UldW8pp53EzK6l5mnvBi3jvgAP7wfP+0tqRqVtTiF8eRNhd8oLRS3J6jgR8Ov+GE0neYprwkuTdO8Z6ud8nwRPwg6EXOjmk90Da/tDk7BQFGMFwkJ69G3D391mAhfCZM0gGiHjpKeVMh000a9O5dyHDgSY4dwIerWFLX8f7ZIDxDsXFS1KBNA6HgiIn4+PrP9mP0wH8B/oFwdE/3QVLX4vGOeNkuwLL0ISZVm6RRTUFuRDVzmEmAGm3NaPtltbVifP1drcZiRiGdJVZZ5LgwguHQhHd9/P5G3PR1Kz9TrF+4gdS+eTto0KMzufiHRKGuUaWNELgCeaMlafF/KAAAAA==); background-size: max(100vw, calc(100vh * 1.2500)) auto; }
+      @media (min-aspect-ratio: 13303/10000) {
+        html[data-still] body::before { background-image: url(/media/hero-loading-4x3.webp), url(data:image/webp;base64,UklGRiQDAABXRUJQVlA4WAoAAAAgAAAAPwAALwAASUNDUMgBAAAAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADZWUDggNgEAAFAJAJ0BKkAAMAA+0VqlS6glM6GlbzJwGgllAL58J1f+INRpOJmaXcb/HjLMqM0j/kj5Hte4XfOPvf1FM/1G7RtO0t19eYt0hgMuf7WeILzTNBoAAP7w9G/HczohDVjQokeuKsOYqlYzOC+0+6f2146ySULKZ8h48la7VTT46XOkJT/0bEtCK7ee5sFiCZt3tO7x6WrVRz5j/2Jb62/M3NiXMnFFVFCGx39P9m3WMCk+nnUGY7Qob1F3S/IPZkIa3B2TjJfmtMeqOA6+fuCCjdGMhFcDqQErxykTe5VhSoKQGTnzlKKUvPT9JcmyDQcVqBXP+EzYoanhhySHiC28ix2kpD21tIt+L1DXpmosfPr0pDGeW1OaxYZNZH8ubLg1C7Knc7yhz9Sp5F2gHvZmmMeFtExFcAA=); background-size: max(100vw, calc(100vh * 1.3333)) auto; }
+      }
+      @media (min-aspect-ratio: 14970/10000) {
+        html[data-still] body::before { background-image: url(/media/hero-loading-1350x900.webp), url(data:image/webp;base64,UklGRkADAABXRUJQVlA4WAoAAAAgAAAAPwAAKgAASUNDUMgBAAAAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADZWUDggUgEAAJAIAJ0BKkAAKwA+0VilTKglM6IoFV8acBoJZQC7NEN/W+4ik85dy76oywoE4Zed+sbr88KBgOZ/ldOxeb7Uz7styVDbZrgF8+WF9dMAAP7xBSfHczohDdlQAmOpdTLQ0hnEUuutRTG/Jv6ffyDoYSbtLCC/D2s8MtfwYKSJX8uMihSGJ9xVaSEV3mh1IwIuFtjwy0WNkPAIvqYO7cgWgHfA5HmwRJjIffil6NBg9MIWA+Hwf6Mpvv6JSewQAu8CEYpdzgmIJ7zxSjfEJLilM5EtgYP5NMXjS1w6tNivV2Agp+vfDhkonFP9Z96AR1WvjC3t6bSuwWT1FSSGRIkT/dBzydExrEiVQnjG/68V1/EMiqt//U8SEri/XcS5jfvIMwexsUPOKom36IYhQX30wAGprPfHV0tZ8ebciGhpxaKJwP3jrzwC1UOhYWcLW7KqLwAA); background-size: max(100vw, calc(100vh * 1.5000)) auto; }
+      }
+      @media (min-aspect-ratio: 15970/10000) {
+        html[data-still] body::before { background-image: url(/media/hero-loading-16x10.webp), url(data:image/webp;base64,UklGRhgDAABXRUJQVlA4WAoAAAAgAAAAPwAAJwAASUNDUMgBAAAAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADZWUDggKgEAALAIAJ0BKkAAKAA+wVCiS6eko6Gytt5g8BgJYwDEU/8agC0RnuWP5GPYyYkbWGZmi75MpwI27x4zcvzhCVjCoeVA+bZHw+DUGa3LHbThgAD+8k+/KBzDKX7rBE2t8H2MLgsTiBgJmsAFm7nTBRdu0dcBoBxEm4siGCRypZa6hRj+BqrJIX5iSr39oigBthMiWXTlIM1RqFPuvIbr136ECXJTx8j3Z9ucdT2iUtmQN/F5lTdh2IH3n8F7Hhihheu8Cxdf201TV1/jee+SPpXxRXplZEyI09P+KMdRB1w55v03N6+EKnkSsc4/0p7yTzusb4Ve6VGSCWbeHlnTSN4v7drEv8iZm4JOTLOLrAw72BVmR0jyHGLtS98TKzI/5vbmHU4L/zsdcrawNgA=); background-size: max(100vw, calc(100vh * 1.6000)) auto; }
+      }
+      @media (min-aspect-ratio: 17424/10000) {
+        html[data-still] body::before { background-image: url(/media/hero-loading-1728x990.webp), url(data:image/webp;base64,UklGRhIDAABXRUJQVlA4WAoAAAAgAAAAPwAAJAAASUNDUMgBAAAAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADZWUDggJAEAADAIAJ0BKkAAJQA+xVKgS6elNKGytt5ikBiJZQDKrAWFp5lMtWafBnKqYPvwf3XnDgAV/WRcf/RblGJyXnHX95wzewXPdsECyfCAAP7tPTw2RdTNFq4XkCbqZanHZ0ea7ZpYhjNIEyRGYkIN1kqdsujLwnB9El4mVg1QOLFlLOez65SjRkIJANEwCZtuKIDgKb7S3DWG6ou2/PVYbn5dqesRuhRwBBWX3ZHK2PWkjL2Lbd2T6FvyRyIO/Pv4OPTqU8zcRwZnyiqtIP6ppGyy82BVg4Ed0QJtgzyfwaUjtw+R+UQkNs3KolZhztnsthxDELVE2S2SlAI7Yv1yi91kOzcCLgPbQiBTuseoefNn7ZUkuqUvM+OfJJ8EwXcJQNPNHtagAAA=); background-size: max(100vw, calc(100vh * 1.7455)) auto; }
+      }
+      @media (min-aspect-ratio: 17747/10000) {
+        html[data-still] body::before { background-image: url(/media/hero-loading-16x9.webp), url(data:image/webp;base64,UklGRh4DAABXRUJQVlA4WAoAAAAgAAAAPwAAIwAASUNDUMgBAAAAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADZWUDggMAEAAHAIAJ0BKkAAJAA+yVKfS6ekoqGyuSzI8BkJZQDBw9aFwBilWGK2Ly8ERlFItzK1GOVrjrltFKjDiTB4+n/dl6sYB+ebIM4YNRxxRoAA/u09PDbbbeaVoTsbBynezOZkBQntZHxAJTMV6WNSwuUCXUaWT2cPAS+Sim+8qITV2NFudpQ2apat1B6xje8mnsQSkerWsNsIizy/7XfkYrh/tiQmlT3OHoObNtPTwczh8iE4hfOP1FFftaUsWnsAplU1j0l/bU3kR7uDZzClFj6Xjq+oQXzLC3Akg/qupZ7wAmh+AMC2oEXcKo9PHZLw9gmIGp0jOWACtEmLhW10H4nID1+oQh0FvU38fIBz82OJkKOJk3H/EeN1Oog3a2niHr6oerpyx/Lg4fkrUWwbkFC4kAA=); background-size: max(100vw, calc(100vh * 1.7778)) auto; }
+      }
+      @media (min-aspect-ratio: 18470/10000) {
+        html[data-still] body::before { background-image: url(/media/hero-loading-1665x900.webp), url(data:image/webp;base64,UklGRvwCAABXRUJQVlA4WAoAAAAgAAAAPwAAIgAASUNDUMgBAAAAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADZWUDggDgEAABAIAJ0BKkAAIwA+yVKfS6ekoqGyuSzI8BkJZQC90EBv373it/824TY5l2K3I4cKl/aeKTpqU0wcvQ7MKEOc0oS/BfxHfdNcTSAA/u09PDV/gzMB0skg+PKTwHT2nsjkjpfhadN+x3fiPVcjU36w+99dDXGlrkeKW/V1Iai7qdIZ0XMDslo3a/M8kyj/pk/e2VhhnrrQshPqvpjOXRCOfTgXuEfCCoGBbjlriWYvWTdmms+5TazZTTc1Paq6jRTMELvFlSvITMNIQkqXZRWCxew9dfEZ2m1b0k1rAbCzf8p2Zg2jJJZIdWEF9y/a48TRYEFnJtTcGYO9fum+uoSOMR+Jfcv4pfO9QK14lvcgAA==); background-size: max(100vw, calc(100vh * 1.8500)) auto; }
+      }
+      @media (min-aspect-ratio: 19170/10000) {
+        html[data-still] body::before { background-image: url(/media/hero-loading-1728x900.webp), url(data:image/webp;base64,UklGRgIDAABXRUJQVlA4WAoAAAAgAAAAPwAAIAAASUNDUMgBAAAAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADZWUDggFAEAABAIAJ0BKkAAIQA+zVShS6ekozGyuSmaMBmJZQDJjaWpHSHGJTl1r40zohBFXW8Vsc4pBnU6hk76mEg9P+McOTRw6VfW0fr5vYAA/u0/QKGEIKeZY00ncn7uUX2mZEFpvPQSi0ACc35H178hsxu/vGzerzq0Tfv1nLhpENaA4E8x9ox1Z5XtkaKbNAv2kIzWrkmnJ/LMrTSLFZFvf/io0ZqT1gllatv0D1QYVI5sQBushLtMISL8wMQVOAbhbDGmbhi3OiGQhVaYNDw4C+Sldv2rz+c285CGarsmPoyVtL4EQJZ3QPweJpYyVNR7ESRrzh9i3mEm4fYX6YRxp/3ckhYqyKsVtM8IToTsmTJhYSyapeMQAA==); background-size: max(100vw, calc(100vh * 1.9200)) auto; }
+      }
+      @media (min-aspect-ratio: 19467/10000) {
+        html[data-still] body::before { background-image: url(/media/hero-loading-2560x1313.webp), url(data:image/webp;base64,UklGRg4DAABXRUJQVlA4WAoAAAAgAAAAPwAAIAAASUNDUMgBAAAAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADZWUDggIAEAAPAHAJ0BKkAAIQA+yVSkS6eko6GyuSmY8BkJZQC/sEBv2mKaLo/CWxAwvG2DxO763PlDlaeYumi/QXqw4S4nkvLlgENahBC0AAD+7T08JoXE6YvQUUIw4tPFJCZQHNMHnyzQYDkualznuaEdzQT9WnpYPaRMla6heQO0d/b8VSNU0f++GADi1qB95tKk7KXm5K6rSvDPddfWzpAYXsMkwNZAHCkhNLwIRNtBxaFZc5oU2lU8WUE2RxCAP6nq84fXQQce/na+Y1ivsM3R7piAYrJE8zsN6B7VKC+Vl0BV/WvQlOjGI9psp54AamI/0HDvy3rwiTXvZiTs+S84vI8DD0hbvwMG8/7P/VwqOfk1b4LyaI8K0teqU5bu7uuvwd5wAA==); background-size: max(100vw, calc(100vh * 1.9497)) auto; }
+      }
+      @media (min-aspect-ratio: 19784/10000) {
+        html[data-still] body::before { background-image: url(/media/hero-loading-1920x969.webp), url(data:image/webp;base64,UklGRvQCAABXRUJQVlA4WAoAAAAgAAAAPwAAHwAASUNDUMgBAAAAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADZWUDggBgEAAJAHAJ0BKkAAIAA+0VqgTKglIyIwGAoBABoJZQDJDcBH/QwUfKeFtXc6o6wk9Hi8W8x/W5Foqytn0mqSawRdng7exCcBFgD++MjmYerMz56YZPECU5ADumCoOnl7x5s44TZ2xxKqxxNFrb0Igr9eMojH/oZehqo01nBBvuH1WFDwmmHwFEZjU9+1EsjzaGAQwOguq2CpreyfwOgmRwUMeOLOo3wd9BH0H23e3cQD5RFhY8TYtk/ZLd72o3E+dpGq2XEK0Gpl9VqM0A4xOc3ObG7NB2Zqw+skCMtBwZiNonphXev4QuD7RnRSofnK4FXb9YuZlQPFsj0aGREc4zVcblro9cUGAAA=); background-size: max(100vw, calc(100vh * 1.9814)) auto; }
+      }
+      @media (min-aspect-ratio: 21121/10000) {
+        html[data-still] body::before { background-image: url(/media/hero-loading-1470x695.webp), url(data:image/webp;base64,UklGRvYCAABXRUJQVlA4WAoAAAAgAAAAPwAAHQAASUNDUMgBAAAAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADZWUDggCAEAAHAHAJ0BKkAAHgA+0VikTqgkoyIsFVsxABoJYwDB+9SGJD5UgFsDjF8yIU5sfN6uCkEooZhKXvTtc+SjfKtPnFWYoezAAP73Img6tr4uzaf8l3irNz+vqGRYTdrPcrkRwQcBPf1A/GYKMxkvOqZVBt8VNJKbUKM1++qrWk+L/q/6rFCQElNwDGCBDcLLczlG7xiWvEn0RUV4ElXsg5d99+bt+p4NM3zcqrc8ZcuUAExqm++24SkVI7A29zIQwI6bXYNB3cKbTzRf3+YgxNE1qJz3odxAkPMmqGua+5p7jNkAHVCbJcMGcoXouuDuaNhd0DVtawpuAB0gbBiue4uro9tiJXPlagAAAA==); background-size: max(100vw, calc(100vh * 2.1151)) auto; }
+      }
+      @media (min-aspect-ratio: 21970/10000) {
+        html[data-still] body::before { background-image: url(/media/hero-loading-1980x900.webp), url(data:image/webp;base64,UklGRgYDAABXRUJQVlA4WAoAAAAgAAAAPwAAHAAASUNDUMgBAAAAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADZWUDggGAEAAHAHAJ0BKkAAHQA+0VikTqgkoyIsFVsxABoJYwC+pVyKJ5k9fnjYbqtz44GyhjSqIUedYfONfEqHXaJb9hi4B9jLomu4AP73ImcfQ6+nSLDB+rV10W8Gw+3YYTEVnaWwg9/1eWAYTH/b322EZyb6JxMkYDWgNuXcy+vPDsvwsN2Ks8iRqoI94d+3RaEW4dPNYPHJV1DvWjGwyA7g+CIuPY/T0WAlSuVkMVZLrOH6jXmaRZ8VIX0Vj7lg0w3oTs8CM8Bjn29SJzccncqHz5yyBcUQk9CROaJvGqYszVzz9s5YIP6yfdIRtt3rcSccWFHfJARfJMsU7sF70SGZuTQHOgjakt+gtenU+1yMrxnYjWWBhcCxHO1VAAA=); background-size: max(100vw, calc(100vh * 2.2000)) auto; }
+      }
+      @media (min-aspect-ratio: 23673/10000) {
+        html[data-still] body::before { background-image: url(/media/hero-loading-64x27.webp), url(data:image/webp;base64,UklGRgwDAABXRUJQVlA4WAoAAAAgAAAAPwAAGgAASUNDUMgBAAAAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADZWUDggHgEAABAHAJ0BKkAAGwA+0WKmT6gloyIoGAlZABoJYwDCs6aJW+M3xmrTfF9oSzsRzDNprm7d5x8EZft8tzQBlqAgD0AAAP72JwhopTsvtsaygQH3x7dPjuycrWCfsuks1Gxcrgxkfg9t5fdyZzOZi/43VsJn8gRR3q3/VICz/CXgSs7+8DllQ74fkfLave4OBaC9jwMoXIvWKLwCNE18V3vazyiczqyZa7jzgBArFVWVElab30iX5ChaJZlyub6tTSbUdCVBofjXbJbm9WfutVNUOoeJhB7H7snxhTfGVRtk6LlJYJ8DfC3IeynY1F/nn11W/dWWviNufsR7cK1veZSz5srG9ydDy/NhkHS1rVRmda/qF4bnXXSdUwnk3IbvmAA=); background-size: max(100vw, calc(100vh * 2.3704)) auto; }
+      }
+      /* squarer than the first still: sized to the screen's height, its 74% line (the sub's centre) on the screen's */
+      @media (max-aspect-ratio: 12469/10000) {
+        html[data-still] body::before { background-position: 74% 36%; }
+      }
+      html[data-boot]:not([data-live]) .rw-canvas { opacity: 0; }
+      html[data-live] body::before, html[data-live] body::after { opacity: 0; }
+    </style>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!-- the web fonts never hold back the page (a stalled font server would otherwise block it): system fonts until they load -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Sora:wght@600;700;800&display=swap" media="print" onload="this.media='all'" />
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Sora:wght@600;700;800&display=swap" /></noscript>
+  </head>
+  <body>
+    <!-- the Hero's copy and the navbar from the first paint, with its still (see src/pages/home/bootPoster.ts): a
+         picture of them only (hidden from assistive technology, nothing to focus or follow), until the page's own are
+         in, in the same commit. Their markup is the page's (Nav, the Hero in HomePage), their rules home.css's,
+         after the app's stylesheet as home.css is -->
+    <style>
+      #boot-copy { display: none; }
+      html[data-boot='poster'] #boot-copy { display: block; }
+      .rw-nav { background: transparent; color: var(--ink); transition: none; }
+      .rw-hero {
+        position: fixed; z-index: 5; top: 0; bottom: 0; left: var(--gutter); width: min(40vw, 760px);
+        display: flex; flex-direction: column; justify-content: flex-start; padding-top: 160px; box-sizing: border-box;
+        color: var(--ink); pointer-events: none; will-change: opacity, transform;
+      }
+      .rw-hero a { pointer-events: auto; }
+      .rw-hero .eyebrow { color: var(--ink-muted); }
+      .rw-hero .hero__body { color: var(--ink); font-weight: 500; }
+      .rw-hero__title { font-size: clamp(32px, 3.3vw, 64px); }
+      .rw-hero__line { display: block; white-space: nowrap; }
+    </style>
+    <div id="boot-copy" aria-hidden="true" inert>
+      <header class="nav rw-nav">
+        <a class="nav__brand">ROBOSUBLA</a>
+        <nav><ul class="nav__links"><li><a>Vehicle</a></li><li><a>Engineering</a></li><li><a>Competition</a></li><li><a>Team</a></li></ul></nav>
+      </header>
+      <div class="rw-hero">
+        <p class="eyebrow">CAL STATE LA • ROBOSUB COMPETITION TEAM</p>
+        <div class="hero__title rw-hero__title"><span class="rw-hero__line">ENGINEERING</span><span class="rw-hero__line">AUTONOMY BENEATH</span><span class="rw-hero__line">THE SURFACE.</span></div>
+        <p class="hero__body">RoboSubLA designs, builds and tests autonomous underwater vehicles at Cal State LA.</p>
+        <div class="hero__actions">
+          <a class="btn">EXPLORE THE VEHICLE</a>
+          <a class="link-arrow">OUR ENGINEERING <span aria-hidden="true">→</span></a>
         </div>
-        <div class="fleet-specs">
-          <div class="spec-item"><div class="k mono">depth rating</div><div class="v">30<span class="unit">m</span></div></div>
-          <div class="spec-item"><div class="k mono">thrusters</div><div class="v">8<span class="unit">×</span></div></div>
-          <div class="spec-item"><div class="k mono">hull</div><div class="v">Aluminum</div></div>
-          <div class="spec-item"><div class="k mono">vision</div><div class="v">Stereo<span class="unit">cam</span></div></div>
-        </div>
-      </div>
-      <div class="fleet-bar">
-        <div class="sub"><span class="name">frame &amp; hull</span>machined + assembled</div>
-        <div class="sub"><span class="name">autonomy</span>mission planner v2</div>
-        <div class="sub"><span class="name">status</span>active build</div>
       </div>
     </div>
-  </div>
-</section>
-
-<section id="teams">
-  <div class="wrap">
-    <div class="section-head">
-      <div>
-        <div class="kicker">subteams</div>
-        <h2>Five disciplines, one hull.</h2>
-      </div>
-      <p>Every member sits on one subteam and works directly on the physical vehicle from week one.</p>
-    </div>
-    <div class="team-grid">
-      <div class="team-item">
-        <div class="glyph">FH</div>
-        <h4>Frame &amp; Hull</h4>
-        <p>The Frame and Hull subteam is responsible for making the design of the AUV itself. This subteam also works with SolidWorks to determine placement of other submarine components and varying approach decisions.</p>
-      </div>
-      <div class="team-item">
-        <div class="glyph">EL</div>
-        <h4>Electronics</h4>
-        <p>The Electronics subteam is focuses on the management of internal current conversion from the battery to all of the other electronic parts in the robotic submarine. The team creates schematics for the functionality of buck converters.</p>
-      </div>
-      <div class="team-item">
-        <div class="glyph">CT</div>
-        <h4>Controls</h4>
-        <p>Controls subteam creates the frameworks that will assess the sensors, the thrusters and other software components. Because the AUV is autonomous, Controls will make a GUI in order to debug the code and test the controllers. </p>
-      </div>
-      <div class="team-item">
-        <div class="glyph">AU</div>
-        <h4>Autonomy</h4>
-        <p>The Autonomy subteam is responsible for writing the state machine of the AUV. The state machine determines what the AUV is doing at any time, and it's very important when deciding what to do next.</p>
-      </div>
-      <div class="team-item">
-        <div class="glyph">CV</div>
-        <h4>Computer Vision</h4>
-        <p>The Computer Vision subteam provides the AUV ability to locate & recognize objets using YOLO to train custom object detection models for providing computer vision. They also work with the submarine's camera interface for real-time detection using a ROS node</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="competition">
-  <div class="wrap comp-grid">
-    <div>
-      <div class="kicker">competition</div>
-      <h2 style="margin-bottom:22px; font-size:clamp(30px,3.6vw,44px);">RoboSub, by RoboNation.</h2>
-      <p>Every year, teams from around the world bring autonomous submarines to compete in a themed obstacle course — and this year? It's the iconic Science Fiction movie Stargate! </p>
-      <p>Our vehicle has to detect, decide, and act underwater with no remote control and no live video feed to a human operator.</p>
-      <a href="https://robonation.gitbook.io/robosub-resources" class="btn">Team Handbook</a>
-    </div>
-    <div class="task-list">
-      <div class="task"><span class="name">Qualification gate</span><span class="pts mono">pass / fail</span></div>
-      <div class="task"><span class="name">Target identification</span><span class="pts mono">vision task</span></div>
-      <div class="task"><span class="name">Object manipulation</span><span class="pts mono">points</span></div>
-      <div class="task"><span class="name">Acoustic pinger localization</span><span class="pts mono">points</span></div>
-      <div class="task"><span class="name">Autonomous surfacing</span><span class="pts mono">points</span></div>
-    </div>
-  </div>
-</section>
-
-<section class="cta-section" id="join">
-  <div class="wrap cta-grid">
-    <div>
-      <h2>Want to build the <span class="accent">next hull?</span></h2>
-      <p>No underwater robotics experience required — just curiosity and a willingness to get your hands wet, figuratively and occasionally literally.</p>
-      <a href="https://www.robosubla.com/signup/" class="btn">Sign up</a>
-      <a href="https://www.youtube.com/watch?v=vo6-J_rYyo4" class="btn-ghost">Watch Trailer</a>
-    </div>
-    <div class="crew-note">
-      <div class="k mono">the crew</div>
-      <p>RoboSub LA is a team of passionate students and one equally passionate professor dedicated to advancing underwater robotics.</p>
-      <div class="crew-grid">
-      <span class="crew-name">Name One</span>
-      <span class="crew-name">Name Two</span>
-      <span class="crew-name">Name Three</span>
-      <span class="crew-name">Name Four</span>
-      <span class="crew-name">Name Five</span>
-      <span class="crew-name">Name Six</span>
-      <span class="crew-name">Name Seven</span>
-      <span class="crew-name">Name Eight</span>
-      <span class="crew-name">Name Nine</span>
-      <span class="crew-name">Name Ten</span>
-      <span class="crew-name">Name Eleven</span>
-      <span class="crew-name">Name Twelve</span>
-      <span class="crew-name">Name Thirteen</span>
-      <span class="crew-name">Name Fourteen</span>
-    </div>
-  </div>
-</section>
-
-<footer>
-  <div class="wrap foot-inner">
-    <div>© 2026 RoboSub LA · California State University, Los Angeles</div>
-    <div>
-      <a href="https://www.instagram.com/auvcalstatela/">Instagram</a>
-      <a href="https://github.com/Kass82/seniorDesignRobo">GitHub</a>
-      <a href="https://discord.gg/FdZ7ZwaN8">Discord</a>
-      <a href="https://www.youtube.com/playlist?list=PLIPNRRLk-LH3B549y2Qck2ubYWejR3DLx">Resources</a>
-    </div>
-  </div>
-</footer>
-
-</div><!-- /.page -->
-
-<script type="module" src="/src/main.js"></script>
-</body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
 </html>

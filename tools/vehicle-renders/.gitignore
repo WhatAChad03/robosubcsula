@@ -1,0 +1,3 @@
+# full-size renders (render.mjs output, input to finish.py)
+.raw/
+__pycache__/

@@ -1,0 +1,259 @@
+/* ---------- the static homepage (narrow screens, reduced motion, no WebGL; see HomeStatic.tsx): the dive's poster,
+   then the same copy as ordinary sections. Its class names keep the "journey" prefix of the page it came from. ---------- */
+.journey-page { background: var(--navy-950); }
+.journey-static__poster { background: var(--navy-950); }
+.journey-static__poster img { display: block; width: 100%; height: auto; }
+.journey-static__section { padding: 64px var(--gutter); max-width: 760px; }
+.journey-static__section + .journey-static__section { border-top: 1px solid rgba(53, 224, 255, 0.12); }
+.journey-page--static .hero__title { color: var(--white); margin-top: 16px; }
+.journey-page--static .hero__body { color: var(--body-on-water); }
+.journey-page--static .btn { background: var(--white); color: var(--ink); }
+.journey-page--static .chapter__title { margin-top: 16px; }
+
+/* ---------- the animated homepage (HomePage.tsx). Its class prefix rw- is from its working name, "realtime water". ---------- */
+/* before anything is drawn the page is already sky-over-sea, never black or white */
+.rw-page { background: linear-gradient(#9cc8ec 0%, #e9f0ef 48%, #6f8fa0 52%, #1d4a66 100%) fixed; color: #eaf2fb; }
+/* one persistent full-screen canvas behind the scroll track */
+.rw-canvas { position: fixed; inset: 0; width: 100vw; height: 100vh; display: block; z-index: 0; pointer-events: none; }
+/* (while it loads, the loading picture covers the hidden canvas: index.html's boot styles, see bootPoster.ts) */
+.rw-stats {
+  position: fixed; top: 84px; right: 12px; z-index: 3; margin: 0; padding: 10px 12px; min-width: 360px;
+  font: 11px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; white-space: pre; color: #d8f3ff;
+  background: rgba(2, 8, 18, 0.72); border: 1px solid rgba(120, 190, 255, 0.35); border-radius: 6px; pointer-events: none;
+}
+/* TEMPORARY (progress check): per-frame raw scroll, visual progress and headlight levels, under the statistics */
+.rw-lamp {
+  position: fixed; top: 222px; right: 12px; z-index: 3; margin: 0; padding: 6px 12px; min-width: 360px;
+  font: 12px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; white-space: pre; color: #ffe6a8;
+  background: rgba(2, 8, 18, 0.82); border: 1px solid rgba(255, 210, 120, 0.45); border-radius: 6px; pointer-events: none;
+}
+/* the navbar: the site's (.nav), fixed over the canvas on a transparent background; solid navy over the sunlit
+   surface, solid white under water, switched with the frame from the camera wetness (navTone, set inline). No
+   transition: the colour belongs to the frame it was set for. */
+.rw-nav { background: transparent; color: var(--ink); transition: none; }
+/* the Hero copy: fixed over the canvas in the text-safe space left of the sub (which starts at half the width), faded
+   and moved out from the visual progress as the sub begins its dive. Only its links take the pointer. The group
+   starts a fixed 80px below the navbar (which is 80px tall), so the gap is the same at every height; the fade's
+   transform moves it from there. */
+.rw-hero {
+  position: fixed; z-index: 5; top: 0; bottom: 0; left: var(--gutter); width: min(40vw, 760px);
+  display: flex; flex-direction: column; justify-content: flex-start; padding-top: 160px; box-sizing: border-box;
+  color: var(--ink); pointer-events: none; will-change: opacity, transform;
+}
+.rw-hero a { pointer-events: auto; }
+.rw-hero .eyebrow { color: var(--ink-muted); }
+.rw-hero .hero__body { color: var(--ink); font-weight: 500; }
+.rw-hero__title { font-size: clamp(32px, 3.3vw, 64px); }
+.rw-hero__line { display: block; white-space: nowrap; }
+/* a stage's copy: fixed over the canvas on the side the resting sub leaves free (Stage 2: right; the sub ends at 54% of
+   the width), shown and hidden from the visual progress (see stageCopy). White type on the water; the Hero's system
+   (Sora caps over Inter), with a smaller heading. Only its links take the pointer. */
+.rw-copy {
+  position: fixed; z-index: 5; top: 0; bottom: 0; width: min(36vw, 600px);
+  display: flex; flex-direction: column; justify-content: center; padding-top: 80px; box-sizing: border-box;
+  color: var(--white); pointer-events: none; will-change: opacity, transform;
+}
+.rw-copy[data-side='right'] { right: var(--gutter); }
+.rw-copy[data-side='left'] { left: var(--gutter); }
+.rw-copy a { pointer-events: auto; }
+.rw-copy .eyebrow { color: var(--white); }
+.rw-copy__title {
+  font-family: var(--font-display); font-weight: 800; text-transform: uppercase;
+  font-size: clamp(28px, 2.6vw, 48px); line-height: 1; letter-spacing: -0.01em; margin: 20px 0 22px;
+}
+.rw-copy__line { display: block; white-space: nowrap; }
+.rw-copy__body { font-size: clamp(16px, 1.25vw, 19px); line-height: 1.55; color: var(--body-on-water); max-width: 34ch; margin: 0 0 30px; }
+/* Stage 3: the same type as Stage 2, in Stage 3's text-safe area (left), revealed part by part (see integrationReveal) */
+.rw-copy[data-stage='3'] { left: max(24px, 5vw); width: min(36vw, 520px); will-change: auto; }
+.rw-copy[data-stage='3'] .rw-copy__body { text-wrap: pretty; } /* no single word left on the last line */
+/* Stage 4: the same type, far right, inside the headlight beams: the sub sits left-middle, nose a little up, and its
+   beams rise diagonally to the copy (the upper, broader one through the label and headline, the softer one through
+   the body and CTA: the scene aims them at this block). Over the light the type keeps a hairline dark edge, no panel. */
+.rw-copy[data-stage='4'] {
+  right: auto; left: 72.5vw; width: min(25.5vw, 520px); will-change: auto;
+  justify-content: flex-start; padding-top: 27vh;
+}
+.rw-copy[data-stage='4'] .rw-copy__body { text-wrap: pretty; }
+.rw-copy[data-stage='4'] .eyebrow, .rw-copy[data-stage='4'] .rw-copy__title, .rw-copy[data-stage='4'] .rw-copy__body,
+.rw-copy[data-stage='4'] .link-arrow { text-shadow: 0 0 1px rgba(2, 8, 20, 0.55), 0 1px 6px rgba(2, 8, 20, 0.3); }
+/* Stage 5: the same type, in Stage 5's text-safe area (left of the overhead sub), its statistics an editorial row of
+   figures under the body: large display numerals over small spaced caps, set apart by space alone (no rules or boxes) */
+.rw-copy[data-stage='5'] { left: max(24px, 5vw); width: min(40vw, 580px); will-change: auto; }
+/* (when the section after the dive covers it, Stage 5 scales back about the middle of the screen, canvas and copy alike) */
+.rw-copy[data-stage='5'] { transform-origin: calc(50vw - max(24px, 5vw)) 50%; }
+.rw-copy[data-stage='5'] .rw-copy__body { text-wrap: pretty; margin-bottom: clamp(26px, 3.4vh, 38px); }
+.rw-figures { display: flex; gap: clamp(28px, 3.2vw, 56px); margin: 0 0 clamp(28px, 3.6vh, 40px); }
+.rw-figure { display: flex; flex-direction: column-reverse; gap: 10px; margin: 0; }
+.rw-figure__value {
+  margin: 0; font-family: var(--font-display); font-weight: 700; font-size: clamp(34px, 3vw, 54px); line-height: 0.9;
+  letter-spacing: -0.02em; font-variant-numeric: tabular-nums; color: var(--white);
+}
+.rw-figure__label { font-size: 11px; font-weight: 600; letter-spacing: 0.24em; text-transform: uppercase; color: var(--body-on-water); }
+/* a stage reached by a keyboard jump takes focus as a whole: a screen-sized place, not a control, so no ring around the
+   screen; the next Tab goes into its copy (links keep their focus rings) */
+.rw-stage:focus, .rw-static .journey-static__section:focus { outline: none; }
+/* the static page's navbar: opaque navy (the page's own colour) with light text over the poster and the chapters alike,
+   closed or with the mobile menu open, so no scrolled copy shows through or under it */
+.rw-static .nav, .rw-static .nav.nav--on-light, .rw-static .nav--open, .rw-static .nav--open .nav__links {
+  background: var(--navy-950); color: var(--white);
+}
+/* the static page (narrow screens, reduced motion): the team's figures wrap rather than overflow a narrow column */
+.rw-static .rw-figures { flex-wrap: wrap; row-gap: 22px; }
+/* the place of a CTA that has no destination yet: kept, never seen (see Cta) */
+.rw-cta-reserve { visibility: hidden; pointer-events: none; }
+.rw-copy--reveal [data-part] { will-change: opacity, transform, filter; }
+.rw-copy--reveal .eyebrow, .rw-copy--reveal .rw-copy__body { display: block; }
+.rw-word { display: inline-block; }
+/* five stages, one screen each: stage i is on screen exactly when scroll progress is i/4 */
+.rw-track { position: relative; z-index: 2; }
+.rw-stage { position: relative; height: 100vh; }
+/* placeholder for the copy: the side of the screen kept clear of the sub */
+.rw-safe {
+  position: absolute; top: 50%; transform: translateY(-50%); width: min(36vw, 520px); height: 42vh;
+  display: flex; flex-direction: column; justify-content: flex-end; gap: 4px; padding: 16px; box-sizing: border-box;
+  border: 1px dashed rgba(255, 255, 255, 0.55); border-radius: 4px; background: rgba(255, 255, 255, 0.04);
+  font: 12px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
+}
+.rw-safe[data-side='left'] { left: max(24px, 5vw); }
+.rw-safe[data-side='right'] { right: max(24px, 5vw); }
+.rw-safe__label { font-size: 14px; font-weight: 600; letter-spacing: 0.04em; }
+.rw-safe__note { opacity: 0.75; }
+
+/* the static page's Hero from 900px (reduced motion, or a desktop without the dive): composed like the dive's Hero, as
+   one still first screen under the solid navbar. The poster fills it whole across the width, sitting on the sea, so the
+   sub on the right is never cropped (nor, on a squarer screen, pushed under the copy); above it the sky goes on in the
+   poster's own top-edge colours; on a screen wider than the poster it covers instead. The copy sits where the dive's has
+   it (160px down, at the gutter, in its column), in its type and ink colours, over the clear sky left of the sub. Below
+   900px the stacked page is untouched. */
+@media (min-width: 900px) {
+  .rw-static .journey-static__poster {
+    position: absolute; top: 0; left: 0; right: 0; height: 100vh; height: 100svh; overflow: hidden;
+    background: linear-gradient(90deg, #a6c3e2, #b1d5f6);
+  }
+  .rw-static .journey-static__poster img { width: 100%; height: 100%; object-fit: contain; object-position: center bottom; }
+  .rw-static .rw-static__hero {
+    position: relative; min-height: 100vh; min-height: 100svh; box-sizing: border-box; max-width: none;
+    padding: 160px var(--gutter) 64px; color: var(--ink);
+  }
+  .rw-static .rw-static__hero .hero__copy { width: min(40vw, 760px); }
+  .rw-static .rw-static__hero .eyebrow { color: var(--ink-muted); }
+  .rw-static .rw-static__hero .hero__title { font-size: clamp(32px, 3.3vw, 64px); margin: 20px 0 22px; color: var(--ink); }
+  .rw-static .rw-static__hero .reveal__line { white-space: nowrap; }
+  .rw-static .rw-static__hero .hero__body { color: var(--ink); font-weight: 500; }
+  .rw-static .rw-static__hero .btn { background: var(--ink); color: var(--white); }
+  .rw-static .rw-static__hero .btn:hover, .rw-static .rw-static__hero .btn:focus-visible { background: #15336e; }
+}
+/* below 900px the poster starts under the fixed, opaque navbar rather than behind it, so the sub is never cut off at
+   the top (the navbar is 80px tall, 90px once it folds into its menu button) */
+@media (max-width: 899px) {
+  .rw-static .journey-static__poster { padding-top: 80px; }
+}
+@media (max-width: 760px) {
+  .rw-static .journey-static__poster { padding-top: 90px; }
+}
+/* (covering, it stays centred: anchored to the sea, a wide screen would crop the sub's top under the navbar) */
+@media (min-width: 900px) and (min-aspect-ratio: 16/9) {
+  .rw-static .journey-static__poster img { object-fit: cover; object-position: center; }
+}
+
+/* ---------- after the dive: Beyond the waterline ----------
+   On the dive it rises over the settled Team stage as an opaque pale sheet, its top corners rounded while it rises (set
+   from the scroll, see ./beyond), above a darkening that blurs Stage 5 behind it; covering the screen, it is an ordinary
+   page that scrolls on (the only covering sheet on the page). On the static page it is a plain stacked section.
+   One screen, two parts: the label and its waterline hairline, then the headline with the body beside it; at the foot
+   of the screen, the work in three ruled columns. Type and hairlines only. */
+.rw-depth { position: fixed; inset: 0; z-index: 6; pointer-events: none; visibility: hidden; }
+.rw-beyond {
+  position: relative; z-index: 7; min-height: 100vh; min-height: 100svh; box-sizing: border-box;
+  display: flex; flex-direction: column;
+  background: var(--white); color: var(--ink);
+  padding: clamp(136px, 21vh, 232px) var(--gutter) clamp(72px, 12vh, 144px);
+}
+.rw-beyond--live { border-radius: var(--rw-beyond-radius, 32px) var(--rw-beyond-radius, 32px) 0 0; }
+.rw-beyond__inner {
+  flex: 1; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-template-rows: auto auto 1fr;
+  column-gap: 24px; width: 100%; max-width: 1560px;
+}
+.rw-beyond__label { grid-column: 1 / -1; display: flex; align-items: center; gap: 24px; color: var(--ink-muted); }
+.rw-beyond__label::after { content: ''; flex: 1; height: 1px; background: rgba(12, 34, 80, 0.2); }
+.rw-beyond__title {
+  grid-column: 1 / span 8; margin: clamp(28px, 5.5vh, 60px) 0 0; align-self: start;
+  font-family: var(--font-display); font-weight: 800; text-transform: uppercase; color: var(--ink);
+  font-size: clamp(40px, 4.8vw, 92px); line-height: 0.94; letter-spacing: -0.02em;
+}
+.rw-beyond__line { display: block; }
+.rw-beyond__body {
+  grid-column: 9 / span 4; margin: clamp(28px, 5.5vh, 60px) 0 0; align-self: start; max-width: 40ch;
+  font-size: clamp(19px, 1.63vw, 26px); line-height: 1.5; color: var(--ink-muted); text-wrap: pretty;
+}
+.rw-beyond__columns {
+  grid-column: 1 / -1; align-self: end; margin-top: clamp(56px, 9vh, 112px);
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 24px;
+}
+.rw-beyond__column { border-top: 1px solid rgba(12, 34, 80, 0.2); padding-top: clamp(20px, 2.8vh, 32px); }
+.rw-beyond__step {
+  margin: 0; font-family: var(--font-display); font-weight: 800; text-transform: uppercase; color: var(--ink);
+  font-size: clamp(22px, 2vw, 36px); line-height: 1; letter-spacing: -0.01em;
+}
+.rw-beyond__note {
+  margin: clamp(12px, 1.6vh, 18px) 0 0; max-width: 32ch;
+  font-size: clamp(17px, 1.3vw, 21px); line-height: 1.5; color: var(--ink-muted); text-wrap: pretty;
+}
+.rw-beyond--live [data-part] { will-change: opacity, transform; }
+.rw-nowrap { white-space: nowrap; }
+@media (max-width: 899px) {
+  .rw-beyond { min-height: 0; padding: 96px var(--gutter) 104px; }
+  .rw-beyond__inner { grid-template-rows: none; }
+  .rw-beyond__label, .rw-beyond__title, .rw-beyond__body, .rw-beyond__columns { grid-column: 1 / -1; }
+  .rw-beyond__label { gap: 16px; }
+  .rw-beyond__title { font-size: clamp(36px, 10.5vw, 64px); margin-top: 24px; }
+  .rw-beyond__body { margin-top: 28px; font-size: 17px; line-height: 1.55; }
+  .rw-beyond__columns { grid-template-columns: minmax(0, 1fr); row-gap: 28px; margin-top: 56px; }
+  .rw-beyond__step { font-size: 24px; }
+  .rw-beyond__note { font-size: 16px; }
+}
+
+/* ---------- after Beyond: the program index ----------
+   An ordinary section on the page's deepest navy, straight after the pale page (a plain boundary; nothing moves): a short label and introduction, then the four rows as the content, numbered, titled and described, set apart
+   by hairlines alone. One restrained blue accent (the label and the numerals). Plain content (no links) until the
+   pages exist. */
+.rw-program {
+  position: relative; z-index: 7; box-sizing: border-box;
+  background: var(--navy-950); color: var(--white);
+  padding: clamp(96px, 14vh, 152px) var(--gutter) clamp(64px, 9vh, 112px);
+}
+.rw-program__inner { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; max-width: 1560px; }
+.rw-program__label { grid-column: 1 / -1; display: flex; align-items: center; gap: 24px; color: var(--cyan-400); }
+.rw-program__label::after { content: ''; flex: 1; height: 1px; background: rgba(244, 248, 255, 0.16); }
+.rw-program__intro {
+  grid-column: 1 / span 7; margin: clamp(24px, 3.6vh, 40px) 0 0; max-width: 46ch;
+  font-size: clamp(19px, 1.63vw, 26px); line-height: 1.5; color: var(--body-on-water); text-wrap: pretty;
+}
+.rw-program__index { grid-column: 1 / -1; list-style: none; margin: clamp(48px, 7vh, 88px) 0 0; padding: 0; }
+.rw-program__row {
+  display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; align-items: center;
+  min-height: clamp(128px, 16vh, 184px); box-sizing: border-box; padding: 24px 0;
+  border-top: 1px solid rgba(244, 248, 255, 0.16);
+}
+.rw-program__number {
+  grid-column: 1 / span 2; font-family: var(--font-display); font-weight: 600; font-variant-numeric: tabular-nums;
+  font-size: clamp(44px, 4.4vw, 80px); line-height: 1; letter-spacing: -0.02em; color: var(--muted);
+}
+.rw-program__name {
+  grid-column: 3 / span 4; margin: 0; font-family: var(--font-display); font-weight: 800; text-transform: uppercase;
+  font-size: clamp(30px, 3.2vw, 58px); line-height: 1; letter-spacing: -0.01em; color: var(--white);
+}
+.rw-program__desc {
+  grid-column: 8 / span 5; margin: 0; max-width: 36ch;
+  font-size: clamp(19px, 1.5vw, 24px); line-height: 1.45; color: var(--body-on-water); text-wrap: pretty;
+}
+@media (max-width: 899px) {
+  .rw-program { padding: 88px var(--gutter) 72px; }
+  .rw-program__label { gap: 16px; }
+  .rw-program__intro { grid-column: 1 / -1; font-size: 17px; line-height: 1.55; }
+  .rw-program__index { margin-top: 48px; }
+  .rw-program__row { grid-template-columns: auto minmax(0, 1fr); column-gap: 20px; row-gap: 8px; min-height: 0; padding: 28px 0; align-items: baseline; }
+  .rw-program__number { grid-column: 1; grid-row: 1 / span 2; font-size: 34px; }
+  .rw-program__name { grid-column: 2; font-size: clamp(24px, 7vw, 34px); }
+  .rw-program__desc { grid-column: 2; font-size: 16px; max-width: none; }
+}

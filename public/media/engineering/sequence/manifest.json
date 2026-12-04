@@ -1,0 +1,29 @@
+{
+  "frames": 73,
+  "size": [
+    1600,
+    900
+  ],
+  "framesPerMove": 24,
+  "holds": [
+    {
+      "name": "intro",
+      "frame": 0
+    },
+    {
+      "name": "mechanical",
+      "frame": 24,
+      "lit": "lit-mechanical.webp"
+    },
+    {
+      "name": "electrical",
+      "frame": 48,
+      "lit": "lit-electrical.webp"
+    },
+    {
+      "name": "software",
+      "frame": 72,
+      "lit": "lit-software.webp"
+    }
+  ]
+}

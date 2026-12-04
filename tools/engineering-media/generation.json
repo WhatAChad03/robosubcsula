@@ -1,0 +1,20 @@
+{
+  "_about": "The Engineering page's generated background loop (illustrative: no vehicle, no hardware). generate.mjs sends these settings to Higgsfield; loop.sh makes the web files. The API key is read from .env and never stored here.",
+  "use": "Behind the pinned opening of /engineering (public/media/engineering/deep-loop.*), under the rendered vehicle, darkened as the sequence descends.",
+  "model": "wan/v2.6/image-to-video",
+  "docs": "https://docs.higgsfield.ai/docs/models/wan-2-6/image-to-video.md",
+  "input": "public/media/vehicle/deep-water-illustrative.webp",
+  "seed": 4127,
+  "arguments": {
+    "prompt": "Locked-off camera looking up from deep water toward the ocean surface. The surface ripples slowly, soft god rays sway gently, and a few tiny suspended particles drift slowly upward. Calm, quiet, dark blue, cinematic, no objects, no animals, no people.",
+    "negative_prompt": "camera movement, zoom, pan, fish, animals, divers, people, boats, submarine, vehicle, text, logo, bubbles bursting, fast motion, flicker",
+    "duration": 5,
+    "resolution": "1080p",
+    "prompt_extend": false
+  },
+  "result": {
+    "request_id": "01a1f748-8872-7741-bf15-947c827a3600",
+    "completed": "2026-11-20T04:49:45.435Z",
+    "file": "tools/engineering-media/.raw/generated.mp4"
+  }
+}

@@ -1,0 +1,17 @@
+/* the Not Found page: the static page's navy, navbar and type */
+.nf-page { min-height: 100vh; min-height: 100svh; background: var(--navy-950); color: var(--white); }
+.nf-nav { background: var(--navy-950); color: var(--white); }
+.nf-main {
+  min-height: 100vh; min-height: 100svh;
+  display: flex; flex-direction: column; justify-content: center; align-items: flex-start;
+  padding: 120px var(--gutter) 96px; max-width: 760px;
+}
+.nf-title {
+  font-family: var(--font-display); font-weight: 800; text-transform: uppercase;
+  font-size: clamp(32px, 3.7vw, 64px); line-height: 1; letter-spacing: -0.01em;
+  margin: 20px 0 22px;
+}
+.nf-body { font-size: clamp(16px, 1.35vw, 20px); line-height: 1.5; color: var(--body-on-water); max-width: 40ch; margin: 0 0 34px; }
+/* the light button of the site's navy pages (as on the static page), over the site-wide .btn */
+.nf-page .nf-home { background: var(--white); color: var(--ink); }
+.nf-page .nf-home:hover, .nf-page .nf-home:focus-visible { background: var(--white); }

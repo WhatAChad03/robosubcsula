@@ -1,14 +1,40 @@
 {
-  "name": "robosubla-site",
+  "name": "robosubla-website",
   "private": true,
   "version": "0.1.0",
+  "description": "RoboSubLA's website: the Cal State LA RoboSub team's site (React, Vite, three.js)",
   "type": "module",
+  "engines": {
+    "node": "^22.22.2 || ^24.15.0 || >=26.0.0"
+  },
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
-    "preview": "vite preview"
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "check": "tsc --noEmit && vitest run",
+    "render:vehicle": "node tools/vehicle-renders/render.mjs && python3 tools/vehicle-renders/finish.py",
+    "render:engineering": "node tools/vehicle-renders/sequence.mjs && python3 tools/vehicle-renders/sequence.py"
+  },
+  "dependencies": {
+    "react": "^19.3.0",
+    "react-dom": "^19.3.0",
+    "three": "^0.186.0"
   },
   "devDependencies": {
-    "vite": "^8.3.0"
+    "@gltf-transform/core": "^4.5.0",
+    "@testing-library/jest-dom": "^7.0.1",
+    "@testing-library/react": "^16.3.3",
+    "@types/node": "^26.6.2",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@types/three": "^0.186.0",
+    "@vitejs/plugin-react": "^6.1.1",
+    "jsdom": "^30.1.1",
+    "puppeteer-core": "^25.12.0",
+    "typescript": "^7.0.2",
+    "vite": "^8.3.0",
+    "vitest": "^5.0.1"
   }
 }

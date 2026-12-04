@@ -1,0 +1,236 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>html, body { margin: 0; background: transparent } canvas { display: block }</style>
+<!-- three.js from the project's own node_modules, served by render.mjs -->
+<script type="importmap">{ "imports": { "three": "/three/build/three.module.js", "three/addons/": "/three/examples/jsm/" } }</script>
+</head>
+<body>
+<script type="module">
+// The Vehicle page's renders: the 3D model (public/models/wailord-web-clean.glb) in one material treatment, lit for
+// the page it goes on, from a fixed camera. render.mjs drives it (see README.md); every value it uses comes from
+// presets.json. Transparent output: each page section supplies its own background.
+import * as THREE from 'three'
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js'
+
+const Q = new URLSearchParams(location.search)
+const W = +(Q.get('w') ?? 1800), H = +(Q.get('h') ?? 1100)
+const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true })
+renderer.setPixelRatio(1); renderer.setSize(W, H)
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.0
+renderer.outputColorSpace = THREE.SRGBColorSpace
+document.body.appendChild(renderer.domElement)
+const scene = new THREE.Scene()
+const pmrem = new THREE.PMREMGenerator(renderer)
+scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture
+
+const sub = (await new GLTFLoader().loadAsync('/models/wailord-web-clean.glb')).scene
+scene.add(sub)
+
+// ---- the model's parts (node names as in src/wailord/materials.ts) ----
+const G = {
+  frame: ['tripo_part_0', 'tripo_part_15', 'tripo_part_16', 'tripo_part_17', 'tripo_part_19', 'tripo_part_20'],
+  cylinder: ['tripo_part_4', 'tripo_part_10', 'tripo_part_11', 'tripo_part_14', 'tripo_part_22'],
+  rod: ['tripo_part_2', 'tripo_part_21', 'tripo_part_23', 'tripo_part_24', 'tripo_part_25', 'tripo_part_26'],
+  hardware: ['tripo_part_27', 'tripo_part_28', 'tripo_part_29', 'tripo_part_30', 'tripo_part_31', 'tripo_part_33'],
+  headlightMount: ['headlight_mount_L', 'headlight_mount_R'], lens: ['headlight_L', 'headlight_R'],
+}
+// meshes whose faces wind inward: drawn both sides (src/wailord/materials.ts INVERTED_NODES)
+const INV = ['tripo_part_2', 'tripo_part_4', 'tripo_part_10', 'tripo_part_21', 'tripo_part_22', 'tripo_part_23', 'tripo_part_24', 'tripo_part_25', 'tripo_part_27', 'tripo_part_28', 'tripo_part_30', 'tripo_part_31', 'tripo_part_33', 'headlight_mount_R']
+// the three housings whose end faces are fused into the wall mesh, and the two separate caps
+const WALLED = ['tripo_part_4', 'tripo_part_10', 'tripo_part_11']
+const CAPS = ['tripo_part_14', 'tripo_part_22']
+// the base finishes the model loads with (the homepage's, src/wailord/materials.ts). The double-sided meshes (INV) take
+// a copy of theirs at load, so the treatment below reaches only the single-sided ones: see README "Known quirk"
+const M = {
+  frame: new THREE.MeshStandardMaterial({ color: '#6c97b6', metalness: 0.45, roughness: 0.55 }),
+  cylinder: new THREE.MeshStandardMaterial({ color: '#c8cccd', metalness: 0.55, roughness: 0.46 }),
+  rod: new THREE.MeshStandardMaterial({ color: '#252a2e', metalness: 0.2, roughness: 0.42 }),
+  hardware: new THREE.MeshStandardMaterial({ color: '#8a9096', metalness: 0.8, roughness: 0.45 }),
+  thruster: new THREE.MeshStandardMaterial({ color: '#111418', metalness: 0.1, roughness: 0.78 }),
+  prop: new THREE.MeshStandardMaterial({ color: '#2b3036', metalness: 0.35, roughness: 0.42 }),
+  headlightMount: new THREE.MeshStandardMaterial({ color: '#15181b', metalness: 0.25, roughness: 0.6 }),
+  lens: new THREE.MeshPhysicalMaterial({ color: '#f2f7fb', roughness: 0.05, transparent: true, opacity: 0.35, clearcoat: 1, depthWrite: false }),
+}
+const finish = (n) => /^prop_[1-8]$/.test(n) ? 'prop' : /^(thruster|motor_pod)_[1-8]$/.test(n) ? 'thruster' : Object.keys(G).find((k) => G[k].includes(n)) ?? 'frame'
+// the key's groups (the two lower brackets share the frame's material but are not bulkheads)
+const groupOf = (o) => {
+  if (o.name === 'tripo_part_22') return 'cap'
+  if (o.name === 'tripo_part_19' || o.name === 'tripo_part_20') return 'bracket'
+  const f = finish(o.name)
+  return f === 'prop' || f === 'thruster' ? 'thruster' : f === 'hardware' ? 'rod' : f === 'headlightMount' || f === 'lens' ? 'lamp' : f
+}
+sub.traverse((o) => { if (!o.isMesh) return; let m = M[finish(o.name)]; if (INV.includes(o.name)) { m = m.clone(); m.side = THREE.DoubleSide } o.material = m })
+const centre = new THREE.Box3().setFromObject(sub).getCenter(new THREE.Vector3())
+sub.position.sub(centre)
+sub.updateMatrixWorld(true)
+const camera = new THREE.PerspectiveCamera(30, W / H, 0.01, 100)
+
+window.centerOf = (name) => new THREE.Box3().setFromObject(sub.getObjectByName(name)).getCenter(new THREE.Vector3()).toArray()
+
+// ---- the one material treatment (presets.json "treatment"), by part ----
+window.treatment = (o) => {
+  const set = (m, v) => { m.color.set(v.color); m.metalness = v.metalness; m.roughness = v.roughness }
+  set(M.frame, o.plate); set(M.rod, o.rail); set(M.thruster, o.duct); set(M.prop, o.propeller); set(M.hardware, o.hardware)
+  M.headlightMount.color.set(o.mountColor)
+  // housing walls clear acrylic; their own end faces (the faces pointing along the vehicle) and the separate caps metal
+  const acrylic = new THREE.MeshPhysicalMaterial({ ...o.acrylic, transparent: true, side: THREE.DoubleSide, depthWrite: false })
+  acrylic.userData.acrylic = true
+  const cap = new THREE.MeshStandardMaterial({ ...o.cap, side: THREE.DoubleSide })
+  for (const n of WALLED) {
+    const m = sub.getObjectByName(n), g = m.geometry, pos = g.attributes.position, idx = g.index.array
+    const wall = [], ends = []
+    for (let t = 0; t < idx.length; t += 3) {
+      const p = [0, 1, 2].map((k) => new THREE.Vector3().fromBufferAttribute(pos, idx[t + k]))
+      const nrm = new THREE.Vector3().subVectors(p[1], p[0]).cross(new THREE.Vector3().subVectors(p[2], p[0])).normalize()
+      ;(Math.abs(nrm.x) > 0.8 ? ends : wall).push(idx[t], idx[t + 1], idx[t + 2])
+    }
+    g.setIndex([...wall, ...ends]); g.clearGroups(); g.addGroup(0, wall.length, 0); g.addGroup(wall.length, ends.length, 1)
+    m.material = [acrylic, cap]; m.renderOrder = 3
+  }
+  for (const n of CAPS) sub.getObjectByName(n).material = cap
+}
+
+// ---- surfaces: the reconstruction's noisy normals averaged over neighbours that turn less than `angle` (never across
+// a sharper edge); positions untouched, so shape and silhouette are exactly the model's ----
+window.smoothNormals = (angle, passes) => {
+  const lim = Math.cos(THREE.MathUtils.degToRad(angle))
+  sub.traverse((o) => {
+    if (!o.isMesh || !o.geometry.index || !o.geometry.attributes.normal) return
+    const g = o.geometry, idx = g.index.array, n = g.attributes.normal, count = n.count
+    const nb = Array.from({ length: count }, () => new Set())
+    for (let t = 0; t < idx.length; t += 3) { const a = idx[t], b = idx[t + 1], c = idx[t + 2]; nb[a].add(b).add(c); nb[b].add(a).add(c); nb[c].add(a).add(b) }
+    const orig = Float32Array.from(n.array)
+    let cur = Float32Array.from(n.array)
+    for (let k = 0; k < passes; k++) {
+      const next = new Float32Array(cur.length)
+      for (let i = 0; i < count; i++) {
+        let x = cur[3 * i], y = cur[3 * i + 1], z = cur[3 * i + 2]
+        for (const j of nb[i]) {
+          const d = orig[3 * i] * orig[3 * j] + orig[3 * i + 1] * orig[3 * j + 1] + orig[3 * i + 2] * orig[3 * j + 2]
+          if (d > lim) { x += cur[3 * j]; y += cur[3 * j + 1]; z += cur[3 * j + 2] }
+        }
+        const l = Math.hypot(x, y, z) || 1
+        next[3 * i] = x / l; next[3 * i + 1] = y / l; next[3 * i + 2] = z / l
+      }
+      cur = next
+    }
+    n.array.set(cur); n.needsUpdate = true
+  })
+}
+
+// ---- the exploded view: each part moved out by group (housings up, thrusters out, rails down, plates apart) ----
+const parts = []
+sub.traverse((o) => { if (o.isMesh) parts.push({ o, home: o.position.clone(), c: new THREE.Box3().setFromObject(o).getCenter(new THREE.Vector3()), f: finish(o.name) }) })
+window.explode = (k) => {
+  const unit = (n) => { const m = /_([1-8])$/.exec(n); return m ? window.centerOf(`thruster_${m[1]}`) : null }
+  const moved = new Set(parts.map((p) => p.o))
+  const nested = (o) => { for (let a = o.parent; a; a = a.parent) if (moved.has(a)) return true; return false }
+  for (const p of parts) {
+    if (nested(p.o)) continue
+    const d = p.c.clone(), v = new THREE.Vector3()
+    if (p.f === 'cylinder') v.set(0, 0.2, 0)
+    else if (p.f === 'thruster' || p.f === 'prop') { const u = new THREE.Vector3(...unit(p.o.name)); u.y = 0; u.x *= 0.25; v.copy(u.normalize().multiplyScalar(0.2)) }
+    else if (p.f === 'rod' || p.f === 'hardware') v.set(0, -0.14, Math.sign(d.z) * 0.04)
+    else if (p.f === 'lens' || p.f === 'headlightMount') v.set(0.12, 0.05, Math.sign(d.z) * 0.05)
+    else v.set(d.x * 0.45, 0, 0)
+    p.o.position.copy(p.o.parent.worldToLocal(p.o.parent.localToWorld(p.home.clone()).add(v.multiplyScalar(k))))
+  }
+}
+
+// ---- light: a studio built for the shot (a dim room, a large overhead softbox, a key strip, a fill, a rim) ----
+const studioEnv = () => {
+  const room = new THREE.Scene()
+  room.add(new THREE.Mesh(new THREE.BoxGeometry(12, 8, 12), new THREE.MeshBasicMaterial({ color: 0x3a4450, side: THREE.BackSide })))
+  const floor = new THREE.Mesh(new THREE.PlaneGeometry(12, 12), new THREE.MeshBasicMaterial({ color: 0x8b98a6 })); floor.rotation.x = -Math.PI / 2; floor.position.y = -3.9; room.add(floor)
+  const panel = (w, h, c, pos) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: c, side: THREE.DoubleSide })); m.position.set(...pos); m.lookAt(0, 0, 0); room.add(m) }
+  panel(6, 4, new THREE.Color(3.2, 3.2, 3.3), [0, 3.9, 0.5])      // overhead softbox
+  panel(1.4, 5, new THREE.Color(2.6, 2.55, 2.45), [4.5, 0.8, 3.2]) // key strip, front right
+  panel(2.5, 2.5, new THREE.Color(1.1, 1.2, 1.35), [-5, 0.6, 2.5]) // fill, front left
+  panel(3, 1.2, new THREE.Color(1.8, 1.9, 2.1), [-1.5, 1.6, -5.5]) // rim, behind
+  scene.environment = pmrem.fromScene(room, 0.02).texture
+}
+const clearLights = () => scene.children.filter((c) => c.isLight).forEach((l) => scene.remove(l))
+const light = (color, intensity, pos) => { const l = new THREE.DirectionalLight(color, intensity); l.position.set(...pos); scene.add(l) }
+
+// the pale page (the hero): the studio, plus a contact shadow on an invisible floor where each part darkens the floor by
+// how close it is to it (the lowest part over each spot decides), blurred twice (a tight core and a wide falloff)
+window.paleStudio = (o) => {
+  clearLights(); studioEnv(); scene.environmentIntensity = o.env
+  light(0xfffaf2, o.key, [2.2, 3.2, 2.6]); light(0xe8f1ff, o.fill, [-3, 1.2, 2]); light(0xd6e8ff, o.rim, [-2.5, 2.4, -3.2])
+  scene.add(new THREE.HemisphereLight(0xf4f8ff, 0xb9c7d4, o.hemi))
+  renderer.toneMappingExposure = o.exposure
+  const s = o.shadow
+  const b = new THREE.Box3().setFromObject(sub)
+  const pad = 0.35, cx = (b.min.x + b.max.x) / 2, cz = (b.min.z + b.max.z) / 2
+  const sx = b.max.x - b.min.x + 2 * pad, sz = b.max.z - b.min.z + 2 * pad
+  const rt = new THREE.WebGLRenderTarget(1024, Math.round(1024 * sz / sx))
+  const ortho = new THREE.OrthographicCamera(-sx / 2, sx / 2, sz / 2, -sz / 2, 0.01, 10)
+  ortho.position.set(cx, b.max.y + 2, cz); ortho.up.set(0, 0, -1); ortho.lookAt(cx, b.min.y, cz)
+  const floorY = b.min.y - s.lift
+  const ink = new THREE.ShaderMaterial({
+    uniforms: { uFloor: { value: floorY }, uFall: { value: s.heightFall } },
+    vertexShader: 'varying float vY; void main() { vec4 w = modelMatrix * vec4(position, 1.0); vY = w.y; gl_Position = projectionMatrix * viewMatrix * w; }',
+    fragmentShader: 'uniform float uFloor; uniform float uFall; varying float vY; void main() { float a = 1.0 - smoothstep(0.0, uFall, vY - uFloor); gl_FragColor = vec4(0.0, 0.0, 0.0, a * a); }',
+    side: THREE.DoubleSide, depthTest: false, depthWrite: false, transparent: true,
+    blending: THREE.CustomBlending, blendEquation: THREE.MaxEquation, blendEquationAlpha: THREE.MaxEquation, blendSrc: THREE.OneFactor, blendDst: THREE.OneFactor,
+  })
+  const saved = new Map(); sub.traverse((m) => { if (m.isMesh) { saved.set(m, m.material); m.material = ink } })
+  renderer.setRenderTarget(rt); renderer.setClearColor(0xffffff, 0); renderer.clear(); renderer.render(scene, ortho); renderer.setRenderTarget(null)
+  saved.forEach((mat, m) => { m.material = mat })
+  const px = new Uint8Array(rt.width * rt.height * 4); renderer.readRenderTargetPixels(rt, 0, 0, rt.width, rt.height, px)
+  const raw = document.createElement('canvas'); raw.width = rt.width; raw.height = rt.height
+  const rc = raw.getContext('2d'), id = rc.createImageData(rt.width, rt.height)
+  for (let i = 0; i < px.length; i += 4) id.data[i + 3] = px[i + 3]
+  rc.putImageData(id, 0, 0)
+  const out = document.createElement('canvas'); out.width = raw.width; out.height = raw.height; const oc = out.getContext('2d')
+  oc.filter = `blur(${s.wide}px)`; oc.globalAlpha = s.wideAlpha; oc.drawImage(raw, 0, 0)
+  oc.filter = `blur(${s.core}px)`; oc.globalAlpha = s.coreAlpha; oc.drawImage(raw, 0, 0)
+  const tex = new THREE.CanvasTexture(out); tex.colorSpace = THREE.SRGBColorSpace; tex.flipY = false
+  const floor = new THREE.Mesh(new THREE.PlaneGeometry(sx, sz), new THREE.MeshBasicMaterial({ map: tex, transparent: true, opacity: s.opacity, depthWrite: false, toneMapped: false }))
+  floor.rotation.x = -Math.PI / 2; floor.position.set(cx, floorY, cz); floor.renderOrder = -1
+  scene.add(floor)
+}
+// the dark pages (architecture, propulsion): the same studio, the rims doubled behind so dark parts keep an edge
+window.darkStudio = (o) => {
+  clearLights(); studioEnv(); scene.environmentIntensity = o.env
+  light(0xfffaf2, o.key, [2.2, 3.2, 2.6]); light(0xdde9ff, o.fill, [-3, 1.2, 2])
+  light(0xcfe3ff, o.rim, [-2.5, 2.2, -3.2]); light(0xcfe3ff, o.rim * 0.8, [3.0, 1.4, -2.6])
+  scene.add(new THREE.HemisphereLight(0xe6efff, 0x1a2a40, o.hemi))
+  renderer.toneMappingExposure = o.exposure
+}
+
+// ---- an overlay's mask: only the named groups, the rest hiding them where in front (depth only; clear walls excepted) ----
+window.only = (groups) => {
+  const hide = new THREE.MeshBasicMaterial({ colorWrite: false, side: THREE.DoubleSide })
+  sub.traverse((m) => {
+    if (!m.isMesh || groups.includes(groupOf(m))) return
+    const see = Array.isArray(m.material) ? m.material.some((x) => x.userData.acrylic) : m.material.userData?.acrylic
+    if (see) m.visible = false; else m.material = hide
+  })
+}
+
+// ---- the camera, and the shot ----
+window.shoot = (c) => {
+  camera.fov = c.fov; camera.updateProjectionMatrix()
+  const a = THREE.MathUtils.degToRad(c.az), e = THREE.MathUtils.degToRad(c.el), t = new THREE.Vector3(...(c.target ?? [0, 0, 0]))
+  camera.position.set(Math.cos(e) * Math.sin(a), Math.sin(e), Math.cos(e) * Math.cos(a)).multiplyScalar(c.dist).add(t)
+  camera.lookAt(t)
+  renderer.render(scene, camera)
+  return renderer.domElement.toDataURL('image/png')
+}
+// each thruster's propeller centre and spin axis, and where it lands in the last shot (0-1 of the frame): the
+// propulsion diagram's positions (src/pages/vehicle/vehicle.ts THRUSTERS) are these
+window.thrusters = () => Array.from({ length: 8 }, (_, k) => {
+  const p = sub.getObjectByName(`prop_${k + 1}`); p.updateWorldMatrix(true, false)
+  const pos = new THREE.Vector3().setFromMatrixPosition(p.matrixWorld)
+  const axis = new THREE.Vector3(0, 1, 0).transformDirection(p.matrixWorld)
+  const s = pos.clone().project(camera)
+  return { i: k + 1, pos: pos.toArray().map((v) => +v.toFixed(3)), axis: axis.toArray().map((v) => +v.toFixed(3)), at: [(s.x + 1) / 2, (1 - s.y) / 2] }
+})
+window.ready = true
+</script>
+</body>
+</html>

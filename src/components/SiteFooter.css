@@ -1,0 +1,30 @@
+/* ---------- the footer (every page's, see SiteFooter) ----------
+   The page's ending on the index's navy, set apart by one hairline: the wordmark and its line, the page's own links and
+   the university's, the copyright, then the oversized wordmark across the width. Nothing moves. */
+.rw-footer { position: relative; z-index: 3; background: var(--navy-950); color: var(--white); padding: 0 var(--gutter); overflow: hidden; }
+.rw-footer__inner {
+  display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; row-gap: 40px; max-width: 1560px;
+  border-top: 1px solid rgba(244, 248, 255, 0.16); padding-top: clamp(48px, 7vh, 88px);
+}
+.rw-footer__brand { grid-column: 1 / span 5; }
+.rw-footer__name { margin: 0; font-family: var(--font-display); font-weight: 800; letter-spacing: 0.04em; font-size: 22px; }
+.rw-footer__line { margin: 12px 0 0; font-size: clamp(16px, 1.2vw, 19px); line-height: 1.5; color: var(--body-on-water); }
+.rw-footer__nav { grid-column: 7 / span 6; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 24px; }
+.rw-footer__links { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px; }
+.rw-footer__links a {
+  text-decoration: none; font-size: 12px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; opacity: 0.9;
+}
+.rw-footer__links a:hover, .rw-footer__links a:focus-visible { opacity: 1; text-decoration: underline; text-underline-offset: 6px; }
+.rw-footer__copyright { grid-column: 1 / -1; margin: clamp(8px, 2vh, 24px) 0 0; font-size: 13px; color: var(--muted); }
+/* (cut through by the page's bottom edge: the footer ends about half way up its capitals, the rest clipped by its
+   overflow; in em, so the cut keeps its place at every size) */
+.rw-footer__wordmark {
+  margin: clamp(40px, 7vh, 88px) 0 -0.22em;
+  font-family: var(--font-display); font-weight: 800; line-height: 0.8; letter-spacing: -0.02em; white-space: nowrap;
+  font-size: calc((100vw - 2 * var(--gutter)) / 6.5); color: var(--white); /* (its width: the content's, gutter to gutter) */
+}
+@media (max-width: 899px) {
+  .rw-footer__brand, .rw-footer__nav { grid-column: 1 / -1; }
+  .rw-footer__inner { row-gap: 32px; padding-top: 56px; }
+  .rw-footer__wordmark { margin-top: 48px; }
+}
